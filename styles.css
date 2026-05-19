@@ -9,6 +9,7 @@
   --muted: #6c6256;
   --line: rgba(23, 20, 15, 0.14);
   --shadow: 0 20px 70px rgba(23, 20, 15, 0.18);
+  --soft-shadow: 0 14px 42px rgba(23, 20, 15, 0.1);
 }
 
 * {
@@ -25,6 +26,7 @@ body {
   background: var(--ivory);
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   line-height: 1.6;
+  overflow-x: hidden;
 }
 
 a {
@@ -50,6 +52,7 @@ img {
   padding: 18px clamp(18px, 4vw, 56px);
   color: #fff;
   background: linear-gradient(180deg, rgba(23, 20, 15, 0.84), rgba(23, 20, 15, 0));
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
 }
 
 .site-header.scrolled {
@@ -97,6 +100,13 @@ img {
   color: var(--gold);
 }
 
+.site-nav a:focus-visible,
+.button:focus-visible,
+.menu-toggle:focus-visible {
+  outline: 3px solid rgba(212, 155, 36, 0.55);
+  outline-offset: 3px;
+}
+
 .menu-toggle {
   display: none;
   width: 42px;
@@ -118,11 +128,15 @@ img {
   position: relative;
   min-height: 92vh;
   display: flex;
+  flex-direction: column;
   align-items: end;
+  justify-content: flex-end;
+  gap: 34px;
   padding: 140px clamp(20px, 6vw, 84px) 86px;
   color: #fff;
   background:
-    linear-gradient(90deg, rgba(23, 20, 15, 0.88), rgba(23, 20, 15, 0.34)),
+    radial-gradient(circle at 78% 22%, rgba(212, 155, 36, 0.22), transparent 28%),
+    linear-gradient(90deg, rgba(23, 20, 15, 0.91), rgba(23, 20, 15, 0.3)),
     url("assets/images/asona-royal-1.jpeg") center 34%/cover;
 }
 
@@ -136,7 +150,9 @@ img {
 
 .hero-content {
   position: relative;
+  width: 100%;
   max-width: 860px;
+  align-self: flex-start;
 }
 
 .eyebrow {
@@ -162,6 +178,7 @@ h1 {
   font-size: clamp(3.2rem, 8vw, 7.5rem);
   line-height: 0.95;
   letter-spacing: 0;
+  overflow-wrap: anywhere;
 }
 
 h2 {
@@ -169,6 +186,7 @@ h2 {
   font-size: clamp(2rem, 4vw, 4.2rem);
   line-height: 1.04;
   letter-spacing: 0;
+  overflow-wrap: anywhere;
 }
 
 h3 {
@@ -189,6 +207,25 @@ h3 {
   margin-top: 30px;
 }
 
+.hero-proof {
+  position: relative;
+  display: grid;
+  width: min(980px, 100%);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.hero-proof span {
+  padding: 16px 18px;
+  background: rgba(23, 20, 15, 0.52);
+  font-size: 0.84rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
 .button {
   display: inline-flex;
   min-height: 48px;
@@ -198,6 +235,11 @@ h3 {
   border: 1px solid currentColor;
   border-radius: 4px;
   font-weight: 900;
+  transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
 }
 
 .button.primary {
@@ -213,6 +255,10 @@ h3 {
 
 .section {
   padding: clamp(70px, 10vw, 132px) clamp(20px, 6vw, 84px);
+}
+
+.about-section {
+  padding-bottom: clamp(56px, 7vw, 92px);
 }
 
 .section-grid,
@@ -231,6 +277,33 @@ h3 {
 .contact-copy {
   color: var(--muted);
   font-size: 1.08rem;
+}
+
+.proof-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: clamp(40px, 6vw, 72px);
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.proof-grid article {
+  padding: 26px;
+  background: var(--paper);
+}
+
+.proof-grid strong {
+  display: block;
+  margin-bottom: 8px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.7rem, 3vw, 2.8rem);
+  line-height: 1;
+}
+
+.proof-grid span {
+  color: var(--muted);
+  font-weight: 700;
 }
 
 .mission-band,
@@ -264,6 +337,29 @@ h3 {
   box-shadow: var(--shadow);
 }
 
+.image-caption {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+.mini-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.mini-list span {
+  padding: 8px 12px;
+  color: var(--green);
+  background: rgba(31, 107, 72, 0.1);
+  border: 1px solid rgba(31, 107, 72, 0.18);
+  font-size: 0.84rem;
+  font-weight: 900;
+}
+
 .gallery-section {
   background: var(--ivory);
 }
@@ -282,7 +378,7 @@ h3 {
   overflow: hidden;
   border-radius: 8px;
   background: var(--ink);
-  box-shadow: 0 14px 48px rgba(23, 20, 15, 0.12);
+  box-shadow: var(--soft-shadow);
 }
 
 .photo-grid img {
@@ -328,7 +424,7 @@ h3 {
   padding: 18px 18px 18px 46px;
   background: #fff;
   border-left: 5px solid var(--green);
-  box-shadow: 0 12px 40px rgba(23, 20, 15, 0.07);
+  box-shadow: var(--soft-shadow);
   font-weight: 800;
 }
 
@@ -378,9 +474,21 @@ h3 {
   background: #fff;
 }
 
+.info-card:hover,
+.service-card:hover,
+.photo-grid figure:hover {
+  transform: translateY(-4px);
+}
+
 .info-card {
   background: rgba(255, 255, 255, 0.08);
   border-color: rgba(255, 255, 255, 0.16);
+}
+
+.info-card,
+.service-card,
+.photo-grid figure {
+  transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
 .info-card .icon {
@@ -417,12 +525,38 @@ h3 {
     url("assets/images/asona-royal-2.jpeg") center/cover;
 }
 
-.partner-pill {
-  padding: 18px 24px;
+.partners-band > div:first-child {
+  max-width: 780px;
+}
+
+.partners-band p:not(.eyebrow) {
+  max-width: 650px;
+  margin-bottom: 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 1.05rem;
+}
+
+.partner-panel {
+  display: grid;
+  min-width: min(360px, 100%);
+  gap: 14px;
+  padding: 24px;
   border: 1px solid rgba(255, 255, 255, 0.28);
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(23, 20, 15, 0.46);
+  backdrop-filter: blur(12px);
+}
+
+.partner-panel span {
+  color: var(--gold);
+  font-size: 0.78rem;
   font-weight: 900;
-  text-align: center;
+  text-transform: uppercase;
+}
+
+.partner-panel strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.8rem;
+  line-height: 1.05;
 }
 
 .contact-section {
@@ -531,9 +665,14 @@ textarea:focus {
   .visual-section,
   .talent-grid,
   .contact-section,
+  .proof-grid,
   .photo-grid,
   .card-grid.three,
   .card-grid.services {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-proof {
     grid-template-columns: 1fr;
   }
 
@@ -562,7 +701,35 @@ textarea:focus {
 
   .hero {
     min-height: 88vh;
+    padding-top: 110px;
     padding-bottom: 64px;
+  }
+
+  .hero-content {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .eyebrow {
+    max-width: 100%;
+    font-size: 0.68rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  h1 {
+    font-size: clamp(2.15rem, 11vw, 2.75rem);
+    line-height: 1;
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 10vw, 2.35rem);
+    line-height: 1.08;
+  }
+
+  .hero-copy {
+    max-width: min(330px, calc(100vw - 48px));
+    font-size: 1rem;
   }
 
   .hero-actions,
@@ -573,5 +740,9 @@ textarea:focus {
   .info-card,
   .service-card {
     min-height: auto;
+  }
+
+  .hero-proof span {
+    padding: 13px 14px;
   }
 }

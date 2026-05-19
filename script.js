@@ -3,6 +3,7 @@ const menuButton = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".site-nav");
 const form = document.querySelector(".contact-form");
 const status = document.querySelector(".form-status");
+const navLinks = Array.from(document.querySelectorAll(".site-nav a"));
 
 const updateHeader = () => {
   header.classList.toggle("scrolled", window.scrollY > 20);
@@ -21,6 +22,19 @@ nav.addEventListener("click", (event) => {
     nav.classList.remove("open");
     menuButton.setAttribute("aria-expanded", "false");
   }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    nav.classList.remove("open");
+    menuButton.setAttribute("aria-expanded", "false");
+  }
+});
+
+navLinks.forEach((link) => {
+  link.addEventListener("click", () => {
+    link.blur();
+  });
 });
 
 form.addEventListener("submit", (event) => {
